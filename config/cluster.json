@@ -58,7 +58,7 @@
     ]
   },
   "host": {
-    "home": "$HOME",
+    "home": "/home/masumi",
     "memguard_gib": 3,
     "memguard_interval_seconds": 2,
     "startup_memguard_gib": 5,
@@ -205,7 +205,9 @@
     "--prefill-yield-limit-s",
     "10",
     "--renderer-num-workers",
-    "${renderer_num_workers}"
+    "${renderer_num_workers}",
+    "--per-request-spec-decode-metrics",
+    "summary"
   ],
   "distributed": {
     "master_addr": "10.0.1.71",
@@ -213,10 +215,11 @@
   },
   "deployment": {
     "launch_enabled": true,
-    "repository": "https://github.com/christopherowen/spark-ds41f.git",
-    "path": "{home}/projects/spark-ds41f",
+    "repository": "https://github.com/pju-hoge/spark-ds41f.git",
+    "path": "{home}/NewModels/spark-ds41f",
     "ready_url": "http://127.0.0.1:8000/v1/models",
-    "ready_timeout_seconds": 3600
+    "ready_timeout_seconds": 3600,
+    "branch": "main"
   },
   "kernel_backend": "tilelang",
   "default_shape": "tp4-ring",
@@ -746,5 +749,6 @@
         "sparknet_p2p": true
       }
     }
-  }
+  },
+  "upstreams_config": "releases/spark-ds41f-1214/upstreams.lock.json"
 }
